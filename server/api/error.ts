@@ -7,7 +7,9 @@ export class ApiError extends HTTPException {
   public readonly code?: StatusCode
 
   constructor({ code, message }: { code?: StatusCode; message: string }) {
-    super(code, { message })
+    // Hono 的 HTTPException 需要 200-599 之间的状态码
+    const statusCode = (code && code >= 200 && code < 600) ? code : 500
+    super(statusCode as any, { message })
     this.code = code
   }
 }

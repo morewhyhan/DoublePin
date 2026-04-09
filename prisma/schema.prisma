@@ -10,70 +10,120 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// Task model
-model task {
-  id        String   @id @default(uuid())
-  title     String
-  completed Boolean  @default(false)
-  userId    String
+// 用户（可选，用于未来扩展）
+model User {
+  id        String   @id @default(cuid())
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  user user @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // 关联
+  practices     Practice[]
+  mistakeRecords MistakeRecord[]
 }
 
-// BetterAuth models
-model user {
-  id            String    @id @default(uuid())
-  email         String    @unique
-  emailVerified Boolean   @default(false)
-  name          String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+// 双拼方案
+model ShuangpinScheme {
+  id          String   @id @default(cuid())
+  schemeId    String   @unique // 方案唯一标识: xiaohe, microsoft, ziranma, pinyinjiajia
+  name        String   // 方案名称
+  description String?  // 方案描述
 
-  sessions session[]
-  accounts account[]
-  tasks   task[]
+  // 声母映射（JSON 格式）
+  // 例如: {"zh": "v", "ch": "i", "sh": "u"}
+  initialMapper String
+
+  // 韵母映射（JSON 格式）
+  // 例如: {"iu": "q", "ei": "w", "e": "e", ...}
+  finalMapper String
+
+  // 零声母处理
+  // 例如: "o" 表示零声母用 o 键
+  zeroInitial String?
+
+  isDefault   Boolean  @default(false) // 是否为默认方案
+  isActive    Boolean  @default(true)  // 是否启用
+  sortOrder   Int      @default(0)     // 排序
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // 关联
+  practices   Practice[]
+
+  @@index([isActive, sortOrder])
 }
 
-model session {
-  id        String   @id @default(uuid())
-  userId    String
-  expiresAt DateTime
-  token     String   @unique
-  ipAddress String?
-  userAgent String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+// 练习文章
+model Article {
+  id          String   @id @default(cuid())
+  articleId   String   @unique // 文章唯一标识
+  title       String   // 文章标题
+  content     String   // 文章内容（汉字）
+  tags        String?  // 标签（JSON 数组格式: ["古诗", "五言绝句"]）
 
-  user user @relation(fields: [userId], references: [id], onDelete: Cascade)
+  charCount   Int      // 字数（自动计算）
+  difficulty  String?  @default("medium") // 难度: easy, medium, hard
+
+  isDefault   Boolean  @default(false) // 是否为默认文章
+  isActive    Boolean  @default(true)  // 是否启用
+  sortOrder   Int      @default(0)     // 排序
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // 关联
+  practices   Practice[]
+
+  @@index([isActive, sortOrder])
 }
 
-model account {
-  id                String   @id @default(uuid())
-  userId            String
-  accountId         String
-  providerId        String
-  accessToken       String?
-  refreshToken      String?
-  idToken           String?
-  expiresAt         DateTime?
-  password          String?
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
+// 练习记录
+model Practice {
+  id          String   @id @default(cuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  user user @relation(fields: [userId], references: [id], onDelete: Cascade)
+  schemeId    String   // 关联双拼方案
+  scheme      ShuangpinScheme @relation(fields: [schemeId], references: [id], onDelete: Restrict)
 
-  @@unique([providerId, accountId])
+  articleId   String   // 关联文章
+  article     Article @relation(fields: [articleId], references: [id], onDelete: Restrict)
+
+  duration    Int      // 用时（秒）
+  totalChars  Int      // 总字数
+  correctChars Int     // 正确字数
+  errorChars  Int      // 错误字数
+  accuracy    Float    // 准确率
+  wpm         Int      // 每分钟字数
+
+  createdAt   DateTime @default(now())
+
+  @@index([userId])
+  @@index([schemeId])
+  @@index([articleId])
+  @@index([createdAt])
 }
 
-model verification {
-  id         String   @id @default(uuid())
-  identifier String
-  value      String
-  expiresAt  DateTime
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+// 错误记录
+model MistakeRecord {
+  id          String   @id @default(cuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([identifier, value])
+  // 错误详情
+  expected    String   // 期望的拼音
+  actual      String   // 实际输入
+  char        String   // 汉字
+
+  // 声母韵母分析
+  expectedInitial String  // 期望的声母
+  expectedFinal   String  // 期望的韵母
+  actualInitial   String  // 实际的声母
+  actualFinal     String  // 实际的韵母
+
+  timestamp   DateTime @default(now())
+
+  @@index([userId])
+  @@index([expectedInitial, actualInitial])
+  @@index([expectedFinal, actualFinal])
 }

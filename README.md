@@ -1,70 +1,51 @@
-# Ignite
+# 双拼练习
 
-> 适合比赛项目的快速迭代开发模板 - 轻量、高可定制化
-
-**项目名称寓意**：Ignite 点燃项目创意，像 Flame 一样快速启动。专为比赛场景设计，让你在有限时间内快速搭建原型，专注于核心功能的实现。
-
----
-
-## 📖 新手友好
-
-**新手也能快速上手！**
-
-本项目为新手开发者精心编写了详细的开发指南，即使你只有基础的编程知识，也能快速开发出功能完善的应用。
-
-- ✅ **手把手教程** - 从零开始的完整开发流程
-- ✅ **代码注释详细** - 每行代码都有中文注释
-- ✅ **复制即用** - 提供大量可直接复制的代码模板
-- ✅ **图文并茂** - 数据流动图、架构图直观展示
-- ✅ **AI 辅助** - 配合 Claude/GPT 等工具高效开发
-
-**必读文档**：
-- 📘 [开发指南.md](./docs/开发指南.md) - 新手必读，手把手教你开发
-- 📗 [开发技术规范.md](./docs/开发技术规范.md) - AI 辅助开发时参考
+> 一个简洁高效的双拼输入法练习网站，帮助你快速掌握双拼输入。
 
 ---
 
 ## ✨ 特性
 
-- **🚀 快速开发** - 开箱即用，专注于业务逻辑
-- **📦 完整功能** - 用户认证、数据库、API 路由、UI 组件
-- **🎨 高度可定制** - 轻松修改样式、添加功能
-- **🔒 用户隔离** - 每个用户的数据完全隔离
-- **📝 文档齐全** - 开发指南 + 技术规范
+- **🎯 即开即用** - 无需登录注册，打开网站即可练习
+- **📝 多种练习模式** - 单字、词组、文章练习
+- **🔄 多方案支持** - 小鹤双拼、微软双拼、自然码、拼音加加等
+- **📊 实时统计** - WPM（每分钟字数）、准确率、错误分析
+- **🧠 智能错误分析** - 自动追踪声母/韵母错误模式
+- **🤖 AI 定制练习** - 根据错误数据生成针对性练习内容
+- **💾 本地存储** - 练习记录保存在浏览器本地
 
 ---
 
 ## 🛠️ 技术栈
 
-| 技术 | 版本 | 用途 |
+| 技术 | 版本 | 作用 |
 |------|------|------|
-| Next.js | 14.2.5 | React 框架 |
-| Hono | 4.6.2 | 后端 API |
-| React Query | 5.56.2 | 数据管理 |
-| Prisma | 6.19.2 | 数据库 ORM |
+| Next.js | 14.2.5 | React 框架，支持 SSR、App Router |
+| Hono | 4.6.2 | 后端 API 框架 |
+| React Query | 5.56.2 | 数据管理库 |
+| TypeScript | 5 | 类型安全 |
 | shadcn/ui | - | UI 组件库 |
 | Tailwind CSS | 4.2.2 | 样式框架 |
-| Better Auth | - | 用户认证 |
-
----
-
-## 🎯 适用场景
-
-- 🏆 **编程比赛** - 快速搭建原型，专注于核心功能
-- 🎓 **课程项目** - 完整的项目结构，易于理解和扩展
-- 💼 **黑客松** - 轻量模板，快速迭代
-- 🌱 **个人项目** - 学习全栈开发，最佳实践
+| Anthropic Claude API | - | AI 内容生成 |
 
 ---
 
 ## 📦 快速开始
 
 ```bash
-git clone https://github.com/morewhyhan/Ignite.git
-cd Ignite
-pnpm install
-pnpm prisma migrate dev
-pnpm dev
+# 克隆项目
+git clone https://github.com/your-username/shuangpin-practice.git
+cd shuangpin-practice
+
+# 安装依赖
+npm install
+
+# 配置环境变量（可选，用于 AI 生成功能）
+cp .env.example .env.local
+# 编辑 .env.local，填入你的 Anthropic API Key
+
+# 启动开发服务器
+npm run dev
 ```
 
 访问 `http://localhost:3000`
@@ -74,176 +55,124 @@ pnpm dev
 ## 📂 项目结构
 
 ```
-Ignite/
+shuangpin-practice/
 ├── app/                    # 前端页面
-│   ├── page.tsx           # 首页
-│   └── dashboard/         # 后台页面
+│   ├── page.tsx           # 主练习页面
+│   └── layout.tsx         # 布局
 ├── components/            # 可复用组件
+│   ├── error-analysis/    # 错误分析面板
+│   ├── ai-practice/       # AI 练习生成器
+│   ├── history-panel/     # 历史记录面板
+│   └── ui/                # 基础 UI 组件
 ├── hooks/                 # 自定义 Hook
+│   ├── use-practice.ts    # 练习状态管理
+│   ├── use-errors.ts      # 错误管理
+│   ├── use-ai-generate.ts # AI 生成
+│   └── use-content.ts     # 内容获取
 ├── lib/                   # 工具库
-├── prisma/               # 数据库配置
+│   ├── schemes/           # 双拼方案配置
+│   ├── practice/          # 练习引擎
+│   ├── content/           # 练习内容
+│   └── pinyin-converter.ts # 拼音转换
 ├── server/               # 后端 API
+│   └── api/
+│       ├── routes/        # API 路由
+│       ├── error.ts       # 错误处理
+│       └── index.ts       # API 入口
 └── docs/                 # 文档
-    ├── 开发指南.md       # 用户必读
-    ├── 开发技术规范.md   # AI 辅助开发参考
-    └── guides/          # 技术入门指南
+    └── design.md         # 设计文档
 ```
 
 ---
 
-## 🚀 添加新功能
+## 🎮 使用说明
 
-**必读文档：[开发指南.md](./docs/开发指南.md)**
+### 练习模式
 
-以 4 步快速添加新功能：
+1. **单字练习** - 按使用频率排列的常用字
+2. **词组练习** - 常用词组和成语
+3. **文章练习** - 古诗词、散文片段
+4. **AI 定制** - 根据你的弱点生成专属练习
 
-```
-1️⃣ 定义数据库表 (prisma/schema.prisma)
-   ↓
-2️⃣ 编写后端 API (server/api/routes/)
-   ↓
-3️⃣ 封装业务逻辑 (hooks/use-xxx.ts)
-   ↓
-4️⃣ 编写前端页面 (app/xxx/page.tsx)
-```
+### 双拼方案
 
----
+- **小鹤双拼**（默认）- 最流行的双拼方案之一
+- **微软双拼** - Windows 系统内置方案
+- **自然码** - 经典双拼方案
+- **拼音加加** - 拼音加加输入法方案
 
-## 📚 文档
+### 键盘操作
 
-| 文档 | 说明 | 适合人群 |
-|------|------|----------|
-| [开发指南.md](./docs/开发指南.md) | 完整的开发流程教程 | **开发者必读** |
-| [开发技术规范.md](./docs/开发技术规范.md) | 技术规范和最佳实践 | AI 辅助开发参考 |
-| [Prisma 入门](./docs/guides/01-prisma.md) | 数据库操作详解 | 深入学习 |
-| [Hono 入门](./docs/guides/02-hono.md) | 后端 API 开发 | 深入学习 |
-| [React Query 入门](./docs/guides/03-react-query.md) | 前端数据管理 | 深入学习 |
-| [Next.js 入门](./docs/guides/04-nextjs.md) | 前端页面开发 | 深入学习 |
-| [shadcn/ui 入门](./docs/guides/05-shadcn-ui.md) | UI 组件使用 | 深入学习 |
+- **字母键** - 输入对应的双拼键位
+- **空格键** - 输入空格
+- **ESC** - 重置当前练习
 
 ---
 
-## 🎨 内置功能
+## 🤖 AI 功能
 
-### ✅ 已实现
+项目集成了 Anthropic Claude API，可根据你的练习数据生成定制化练习内容：
 
-- **用户认证** - 邮箱注册/登录
-- **用户会话** - 自动管理登录状态
-- **任务管理** - 完整的 CRUD 示例
-- **设置页面** - 用户信息展示、退出登录
-- **响应式 UI** - 适配各种屏幕尺寸
-- **深色模式** - 主题切换支持
+1. 完成几次练习后，系统会分析你的薄弱声母和韵母
+2. 点击顶部「AI 练习」按钮
+3. AI 会生成针对你弱点的专属练习内容
 
-### 🔧 待扩展
-
-项目模板已搭好基础，你可以快速添加：
-
-- 数据可视化
-- 文件上传
-- 实时通信
-- 支付集成
-- 任何你需要的功能
+**注意**：需要配置 `ANTHROPIC_API_KEY` 环境变量才能使用 AI 功能。
 
 ---
 
-## 🤖 AI 辅助开发
+## 📊 错误分析
 
-推荐使用 AI (Claude/GPT) 辅助开发时，提供以下上下文：
+系统会自动追踪你的错误模式：
 
-```
-请严格按照《开发技术规范.md》中的规范开发。
-项目使用 Next.js + Hono + React Query + Prisma + shadcn/ui。
-参考 hooks/use-tasks.ts 和 app/dashboard/tasks/page.tsx 的实现方式。
-```
+- **声母错误统计** - 哪些声母经常输错
+- **韵母错误统计** - 哪些韵母容易混淆
+- **趋势分析** - 查看你的进步情况
+- **练习建议** - 系统会给出针对性的练习建议
+
+点击顶部「弱点分析」按钮查看详细报告。
 
 ---
 
-## 📝 常用命令
+## 📝 开发规范
+
+本项目遵循 [Ignite](https://github.com/morewhyhan/Ignite) 开发规范：
+
+- **RPC 是主要方式**：使用 Hono 的 RPC 特性调用 API
+- **类型安全是核心**：使用 TypeScript 自动推导请求和响应类型
+- **自定义 Hook 是推荐**：在自定义 Hook 中封装 RPC 和 React Query
+- **错误处理是必须**：统一的错误处理函数
+
+---
+
+## 🚀 构建与部署
 
 ```bash
-# 开发
-pnpm dev              # 启动开发服务器
-pnpm build            # 构建生产版本
-pnpm start            # 启动生产服务器
+# 构建生产版本
+npm run build
 
-# 数据库
-pnpm prisma studio    # 可视化数据库管理
-pnpm prisma migrate dev    # 创建数据库迁移
-pnpm prisma migrate reset  # 重置数据库
-
-# 代码质量
-pnpm lint             # 代码检查
-pnpm type-check       # 类型检查
+# 启动生产服务器
+npm start
 ```
 
----
+### 环境变量
 
-## 🏗️ 架构设计
-
-```
-┌─────────────────────────────────────────────────────────┐
-│                      前端 (Next.js)                     │
-├─────────────────────────────────────────────────────────┤
-│  Pages (app/)  →  Hooks (hooks/)  →  API Client (lib/) │
-└─────────────────────────────────────────────────────────┘
-                           ↓
-┌─────────────────────────────────────────────────────────┐
-│                      后端 (Hono)                        │
-├─────────────────────────────────────────────────────────┤
-│  Routes (server/api/routes/)  →  Prisma (lib/db.ts)    │
-└─────────────────────────────────────────────────────────┘
-                           ↓
-┌─────────────────────────────────────────────────────────┐
-│                     数据库 (SQLite)                     │
-└─────────────────────────────────────────────────────────┘
-```
-
----
-
-## 🎯 设计原则
-
-1. **简单优先** - 避免过度设计
-2. **快速迭代** - 减少配置，专注功能
-3. **类型安全** - TypeScript 全覆盖
-4. **用户隔离** - 数据安全隔离
-5. **易于扩展** - 模块化设计
-
----
-
-## 📦 部署
-
-### Vercel (推荐)
+生产环境需要配置以下环境变量：
 
 ```bash
-# 安装 Vercel CLI
-npm i -g vercel
+# Anthropic Claude API Key（可选）
+ANTHROPIC_API_KEY=your_api_key_here
 
-# 部署
-vercel
-```
-
-### Docker
-
-```dockerfile
-FROM node:20-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm install
-COPY . .
-RUN npm run build
-EXPOSE 3000
-CMD ["npm", "start"]
+# 应用 URL（可选）
+NEXT_PUBLIC_APP_URL=https://your-domain.com
 ```
 
 ---
 
-## 🙏 致谢
+## 📄 许可证
 
-- [Next.js](https://nextjs.org/)
-- [Hono](https://hono.dev/)
-- [shadcn/ui](https://ui.shadcn.com/)
-- [Prisma](https://www.prisma.io/)
+MIT License
 
 ---
 
-**快速开始开发 → 阅读 [开发指南.md](./docs/开发指南.md)**
+**开始练习 → 访问 `http://localhost:3000`**
